@@ -1,0 +1,204 @@
+:root {
+  --slidev-theme-primary: #0f5978;
+}
+
+.slidev-layout {
+  @apply px-6 py-4;
+  position: relative;
+
+  .layout-logo {
+    position: absolute;
+    top: 22px;          /* 与 h1::before 的 top 对齐 */
+    right: 24px;         /* 右侧留 10px */
+    height: 44px;       /* 与 h1::before 的 height 一致 */
+    width: auto;         /* 保持 SVG 宽高比 */
+  }
+
+  hr {
+    @apply border-t-2 border-[#3a4d57] my-6;
+  }
+
+  p {
+    @apply text-sm;
+  }
+
+  h1::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 19px;
+    width: 11px;
+    height: 69px;
+    background-color: var(--slidev-theme-primary);
+  }
+
+  h1 + p {
+    @apply -mt-[0.5em] opacity-65 mb-1 text-[1.25em] font-400;
+  }
+
+  /* ── 标题字号与下间距 ── */
+  h1 {
+    @apply text-[1.8em] mb-4 -ml-[0.05em] font-700;
+  }
+
+  h2 {
+    @apply text-2xl font-600 mb-2;
+  }
+
+  h3 {
+    @apply text-[1.1em] font-600 mb-2 mt-0;
+    margin-block-start: 0;
+  }
+
+  /* ── h2 / h3 前间距（跟在各类内容后面时） ── */
+  p + h2, ul + h2, ol + h2, table + h2, blockquote + h2, div + h2, pre + h2 {
+    @apply mt-5;
+  }
+
+  p + h3, ul + h3, ol + h3, table + h3, blockquote + h3, div + h3, pre + h3 {
+    @apply mt-4;
+  }
+
+  /* ── 副标题（h1 + p）后的内容间距，与 p + h3 保持一致 ── */
+  /* 使用逻辑属性，确保能覆盖 p { margin-block-start: 0 } */
+  h1 + p + div,
+  h1 + p + p,
+  h1 + p + table,
+  h1 + p + ul,
+  h1 + p + pre {
+    margin-block-start: 1.rem;
+  }
+
+  /* ── h2 / h3 后的内容间距 ── */
+  h2 + p, h2 + ul, h2 + ol, h2 + table, h2 + div, h2 + pre,
+  h3 + table {
+    @apply mt-1;
+  }
+
+  /* ── 消除 p 的浏览器默认 margin，统一由父级/标题 mb 控制间距 ── */
+  p {
+    margin-block-start: 0;
+    margin-block-end: 0.5em;
+  }
+
+  h4 {
+    @apply text-xl;
+  }
+
+  h5 {
+    @apply text-base;
+  }
+
+  h6 {
+    @apply text-sm pt-1 uppercase tracking-widest font-500 -ml-[0.05em];
+  }
+
+  h6:not(.opacity-100) {
+    @apply opacity-40;
+  }
+
+  table {
+    @apply text-sm leading-snug my-4 w-full border-collapse border-t-2 border-b-2 border-gray-800;
+  }
+
+  th {
+    @apply font-bold bg-gray-200 text-gray-900 px-3 py-1.5 border-b-2 border-gray-800 text-left;
+  }
+
+  td {
+    @apply px-3 py-1.5 border-b border-gray-300;
+  }
+
+  tbody tr:nth-child(odd) {
+    @apply bg-gray-50;
+  }
+
+  blockquote {
+    @apply border-l-4 border-[#0f5978] pl-4;
+  }
+
+  blockquote p {
+    @apply text-base;
+  }
+
+  ul li, ol li {
+    @apply text-sm leading-4 mb-2;
+  }
+
+  pre code span {
+    font-weight: 500;
+    font-variant-ligatures: none;
+  }
+
+  /* 行内代码同样关闭连字，避免 != >= <= 等显示为合字符号 */
+  :not(pre) > code {
+    font-variant-ligatures: none;
+  }
+}
+
+.slidev-layout.cover {
+  @apply h-full grid;
+
+  h1 {
+    color: inherit;
+    @apply text-6xl leading-20 font-700;
+  }
+
+  h1::before {
+    display: none;
+  }
+
+  h1 + p {
+    color: inherit;
+    @apply font-400 text-2xl opacity-100;
+  }
+}
+
+.slidev-layout.intro {
+  @apply h-full grid;
+
+  h1 {
+    color: inherit;
+    @apply text-6xl leading-20;
+  }
+}
+
+.slidev-layout.fact {
+  @apply text-center grid h-full;
+  h1 {
+    @apply text-8xl font-700;
+  }
+  h1 + p {
+    @apply font-700 text-2xl;
+  }
+}
+
+.slidev-layout.statement {
+  @apply text-center grid h-full;
+
+  h1 {
+    @apply text-6xl font-700;
+  }
+
+  h1::before {
+    display: none;
+  }
+}
+
+.slidev-layout.quote {
+  @apply grid h-full;
+
+  h1 + p {
+    @apply mt-2;
+  }
+}
+
+.slidev-layout.section {
+  h1 {
+    @apply text-6xl font-500 leading-20;
+  }
+
+  h1::before {
+    display: none;
+  }
+}

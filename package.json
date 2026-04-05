@@ -1,0 +1,40 @@
+{
+  "name": "slidev-theme-sust",
+  "version": "1.0.0",
+  "description": "Custom Slidev theme for SUST (Suzhou University of Science and Technology)",
+  "author": "陈肖笑 <smilemax@usts.edu.cn>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/smilemax/slidev-theme-sust.git"
+  },
+  "keywords": [
+    "slidev-theme",
+    "slidev"
+  ],
+  "engines": {
+    "node": ">=18.0.0",
+    "slidev": ">=0.52.0"
+  },
+  "slidev": {
+    "defaults": {
+      "fonts": {
+        "provider": "none",
+        "mono": "JetBrains Mono",
+        "sans": "PT Serif",
+        "serif": "PT Serif",
+        "italic": true,
+        "weights": "400, 700"
+      }
+    }
+  },
+  "peerDependencies": {
+    "@fontsource/jetbrains-mono": "^5.0.0",
+    "@fontsource/pt-serif": "^5.0.0"
+  },
+  "dependencies": {
+    "@slidev/types": "^0.52.0",
+    "codemirror-theme-vars": "^0.1.2",
+    "prism-theme-vars": "^0.2.4"
+  }
+}

@@ -1,0 +1,11 @@
+/* 本地自托管字体，不依赖 Google Fonts CDN，确保离线导出/构建正常 */
+import '@fontsource/pt-serif/400.css'
+import '@fontsource/pt-serif/400-italic.css'
+import '@fontsource/pt-serif/700.css'
+import '@fontsource/pt-serif/700-italic.css'
+import '@fontsource/jetbrains-mono/400.css'
+import '@fontsource/jetbrains-mono/400-italic.css'
+import '@slidev/client/styles/layouts-base.css'
+import './layouts.css'
+import './utilities.css'
+import './prism.css'

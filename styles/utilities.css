@@ -1,0 +1,874 @@
+/* ============================================================
+   slidev-theme-sust — 工具样式库 (utilities.css)
+   可复用的设计系统类：卡片、提示条、标签、表格、可视化组件等
+   ============================================================ */
+
+/* ── 颜色变量 ─────────────────────────────────────────────── */
+:root {
+  --s-primary:    #0f5978;
+
+  --s-blue-bg:    #dbeafe;
+  --s-blue-bg2:   #eef4fb;
+  --s-blue-bd:    #93c5fd;
+  --s-blue-bd2:   #bfdbfe;
+  --s-blue-tx:    #1d4ed8;
+  --s-blue-tx2:   #1e40af;
+
+  --s-green-bg:   #dcfce7;
+  --s-green-bg2:  #f0fdf4;
+  --s-green-bd:   #86efac;
+  --s-green-tx:   #16a34a;
+  --s-green-tx2:  #166534;
+
+  --s-red-bg:     #fce4ec;
+  --s-red-bg2:    #fee2e2;
+  --s-red-bd:     #f48fb1;
+  --s-red-tx:     #c0392b;
+  --s-red-tx2:    #be123c;
+
+  --s-purple-bg:  #ede9fe;
+  --s-purple-bg2: #f5f3ff;
+  --s-purple-bd:  #c4b5fd;
+  --s-purple-tx:  #7c3aed;
+  --s-purple-tx2: #5b21b6;
+
+  --s-amber-bg:   #fef3c7;
+  --s-amber-bg2:  #fff7ed;
+  --s-amber-bd:   #fcd34d;
+  --s-amber-bd2:  #fed7aa;
+  --s-amber-tx:   #d97706;
+  --s-amber-tx2:  #92400e;
+
+  --s-gray-bg:    #f8fafc;
+  --s-gray-bg2:   #f1f5f9;
+  --s-gray-bd:    #e2e8f0;
+  --s-gray-bd2:   #cbd5e1;
+  --s-gray-tx:    #475569;
+  --s-gray-tx2:   #64748b;
+  --s-gray-tx3:   #94a3b8;
+
+  --s-heading:    #1e293b;
+  --s-radius-sm:  6px;
+  --s-radius:     8px;
+  --s-radius-lg:  12px;
+}
+
+/* ── 卡片 ─────────────────────────────────────────────────── */
+/*
+  设计语言：纯白背景 · 多层阴影产生悬浮感 · 无渐变无色条
+  立体感来源：贴合阴影（tight）+ 环境光阴影（ambient）+ 极细边框环
+  颜色身份：环境光阴影带微量语义色调，白底下若隐若现
+*/
+
+/* 共享结构 */
+.s-card,
+.s-card-green,
+.s-card-red,
+.s-card-purple,
+.s-card-amber {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 16px 18px;
+}
+
+/* 默认（主题蓝） */
+.s-card {
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.05),
+    0 1px 3px rgba(0, 0, 0, 0.07),
+    0 6px 20px rgba(15, 89, 120, 0.10);
+}
+
+/* 绿色变体 */
+.s-card-green {
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.05),
+    0 1px 3px rgba(0, 0, 0, 0.07),
+    0 6px 20px rgba(22, 163, 74, 0.12);
+}
+
+/* 红色变体 */
+.s-card-red {
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.05),
+    0 1px 3px rgba(0, 0, 0, 0.07),
+    0 6px 20px rgba(192, 57, 43, 0.10);
+}
+
+/* 紫色变体 */
+.s-card-purple {
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.05),
+    0 1px 3px rgba(0, 0, 0, 0.07),
+    0 6px 20px rgba(124, 58, 237, 0.10);
+}
+
+/* 橙色变体 */
+.s-card-amber {
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.05),
+    0 1px 3px rgba(0, 0, 0, 0.07),
+    0 6px 20px rgba(217, 119, 6, 0.10);
+}
+
+/* 带边框的强调卡 */
+.s-card-outlined {
+  background: #ffffff;
+  border: 1.5px solid var(--s-blue-bd);
+  border-radius: 14px;
+  padding: 16px 18px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 4px 14px rgba(15, 89, 120, 0.08);
+}
+
+/* 中性卡（白底） */
+.s-card-plain {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 14px 18px;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.05),
+    0 1px 3px rgba(0, 0, 0, 0.06),
+    0 6px 18px rgba(0, 0, 0, 0.06);
+}
+
+/* 警告卡（橙色） */
+.s-card-warn {
+  background: var(--s-amber-bg2);
+  border: 1.5px solid var(--s-amber-bd2);
+  border-radius: var(--s-radius);
+  padding: 14px 18px;
+}
+
+/* 卡片标题行 */
+.s-card-title {
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--s-heading);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* 卡片内小节标签（灰色全大写） */
+.s-card-section {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--s-gray-tx);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin: 12px 0 6px;
+}
+
+/* 卡片内分隔线 */
+.s-card hr {
+  border: none;
+  border-top: 1px solid var(--s-gray-bd);
+  margin: 10px 0;
+}
+
+/* ── Callout 提示条 ────────────────────────────────────────── */
+/*
+  设计语言与代码块对齐：封闭容器 · 全圆角 · subtle 阴影
+  语义色通过左侧加粗边框 + 极淡底色传递，文字保持中性灰
+*/
+
+/* 共享结构 */
+[class*="s-callout"] {
+  border: 1.5px solid;
+  border-left-width: 3px;
+  border-radius: var(--s-radius);
+  padding: 10px 14px;
+  font-size: 15px;
+  color: var(--s-gray-tx);
+  line-height: 1.7;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  margin: 4px 0;
+}
+
+/* UnoCSS @apply 生成的原子类注入在所有 CSS 之后，须用 !important 才能覆盖 */
+[class*="s-callout"] p,
+[class*="s-callout"] li {
+  line-height: 1.7 !important;
+}
+
+/* callout 内最后一个 p 不叠加段后间距，避免底部空白大于顶部 */
+[class*="s-callout"] p:last-child {
+  margin-bottom: 0;
+}
+
+.s-callout {
+  background: var(--s-gray-bg);
+  border-color: var(--s-gray-bd);
+  border-left-color: var(--s-gray-bd2);
+}
+
+.s-callout-blue {
+  background: #eef4ff;
+  border-color: #bfdbfe;
+  border-left-color: #3b82f6;
+}
+
+.s-callout-green {
+  background: #eaf7ef;
+  border-color: var(--s-green-bd);
+  border-left-color: var(--s-green-tx);
+}
+
+.s-callout-red {
+  background: #fde8ed;
+  border-color: var(--s-red-bd);
+  border-left-color: var(--s-red-tx);
+}
+
+.s-callout-purple {
+  background: #f1eeff;
+  border-color: var(--s-purple-bd);
+  border-left-color: var(--s-purple-tx);
+}
+
+.s-callout-amber {
+  background: #fef5d9;
+  border-color: var(--s-amber-bd);
+  border-left-color: var(--s-amber-tx);
+}
+
+.s-callout-slate {
+  background: #f8fafc;
+  border-color: var(--s-gray-bd2);
+  border-left-color: var(--s-gray-tx);
+}
+
+/* ── 徽标/标签 ─────────────────────────────────────────────── */
+
+/* 共享结构：胶囊形、描边、彩色投影 */
+[class^="s-tag-"] {
+  display: inline-flex;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 9999px;
+  border: 1.5px solid;
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.s-tag-blue {
+  background: var(--s-blue-bg);
+  color: var(--s-blue-tx2);
+  border-color: var(--s-blue-bd);
+  box-shadow: 0 1px 4px rgba(59, 130, 246, 0.20);
+}
+
+.s-tag-green {
+  background: var(--s-green-bg);
+  color: var(--s-green-tx2);
+  border-color: var(--s-green-bd);
+  box-shadow: 0 1px 4px rgba(22, 163, 74, 0.20);
+}
+
+.s-tag-red {
+  background: var(--s-red-bg2);
+  color: var(--s-red-tx);
+  border-color: var(--s-red-bd);
+  box-shadow: 0 1px 4px rgba(192, 57, 43, 0.18);
+}
+
+.s-tag-purple {
+  background: var(--s-purple-bg);
+  color: var(--s-purple-tx2);
+  border-color: var(--s-purple-bd);
+  box-shadow: 0 1px 4px rgba(124, 58, 237, 0.18);
+}
+
+.s-tag-amber {
+  background: var(--s-amber-bg);
+  color: var(--s-amber-tx2);
+  border-color: var(--s-amber-bd);
+  box-shadow: 0 1px 4px rgba(217, 119, 6, 0.18);
+}
+
+/* ── 表格 ─────────────────────────────────────────────────── */
+/*
+  用法：<div class="s-table[-sm/-lg]"> | Markdown 表格 | </div>
+  尺寸：s-table-sm（紧凑）/ s-table（默认）/ s-table-lg（宽松）
+*/
+
+/* 尺寸变量 */
+.s-table    { --st-font: 13px; --st-ph: 12px; --st-pv-h: 7px;  --st-pv-d: 6px;  }
+.s-table-sm { --st-font: 12px;                   --st-ph: 9px;  --st-pv-h: 5px;  --st-pv-d: 4px;  }
+.s-table-lg { --st-font: 15px;                   --st-ph: 15px; --st-pv-h: 10px; --st-pv-d: 9px;  }
+
+/* 容器 */
+.s-table, .s-table-sm, .s-table-lg {
+  width: 100%;
+  display: block;
+}
+
+/* 覆盖 layouts.css 全局表格粗黑边框，改为主题色 */
+.s-table table, .s-table-sm table, .s-table-lg table {
+  width: 100%;
+  border-collapse: collapse !important;
+  font-size: var(--st-font);
+  border-top: 1.5px solid var(--s-primary) !important;
+  border-bottom: 1.5px solid var(--s-primary) !important;
+  margin: 0 !important;
+}
+
+/* 表头：浅灰底 + 深色文字 + 主题色下边线 */
+.s-table thead tr, .s-table-sm thead tr, .s-table-lg thead tr {
+  background: var(--s-gray-bg2) !important;
+}
+
+.s-table th, .s-table-sm th, .s-table-lg th {
+  padding: var(--st-pv-h) var(--st-ph) !important;
+  font-weight: 700 !important;
+  color: var(--s-heading) !important;
+  text-align: left !important;
+  background: transparent !important;
+  border-bottom: 1px solid var(--s-primary) !important;
+}
+
+.s-table th:not(:first-child),
+.s-table-sm th:not(:first-child),
+.s-table-lg th:not(:first-child) { text-align: center !important; }
+
+/* 单元格 */
+.s-table td, .s-table-sm td, .s-table-lg td {
+  padding: var(--st-pv-d) var(--st-ph) !important;
+  color: var(--s-gray-tx) !important;
+  border-top: 1px solid var(--s-gray-bd) !important;
+  border-bottom: none !important;
+}
+
+.s-table td:not(:first-child),
+.s-table-sm td:not(:first-child),
+.s-table-lg td:not(:first-child) { text-align: center !important; }
+
+.s-table td:first-child,
+.s-table-sm td:first-child,
+.s-table-lg td:first-child { font-weight: 600 !important; }
+
+/* 斑马纹 */
+.s-table tbody tr:nth-child(even),
+.s-table-sm tbody tr:nth-child(even),
+.s-table-lg tbody tr:nth-child(even) { background: var(--s-gray-bg) !important; }
+
+/* 表格单元格语义色 */
+.s-good { color: var(--s-green-tx) !important; font-weight: 700; }
+.s-bad  { color: #dc2626 !important; font-weight: 700; }
+.s-mid  { color: var(--s-amber-tx) !important; font-weight: 700; }
+
+/* 编码对比表（字符集编码页专用） */
+.s-enc-table { width: 100%; font-size: 12px; border-collapse: collapse; }
+.s-enc-table thead tr { color: var(--s-gray-tx2); }
+.s-enc-table th { text-align: left; padding: 3px 0; font-weight: 600; }
+.s-enc-table th:not(:first-child) { text-align: center; }
+.s-enc-table td { padding: 5px 0; }
+.s-enc-table td:not(:first-child) { text-align: center; color: var(--s-gray-tx); }
+.s-enc-table tr { border-top: 1px solid var(--s-gray-bd); }
+.s-enc-table .s-mono { color: var(--s-blue-tx); font-family: monospace; }
+.s-enc-table .s-ok   { color: #16a34a; }
+.s-enc-table .s-no   { color: #ef4444; }
+.s-enc-table .s-hl   { background: #eff6ff; }
+
+/* ── 位格子系统（二进制/字节可视化） ─────────────────────── */
+
+/* 基础格子 */
+.s-bit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 7px;
+  border: 1.5px solid;
+  font-family: monospace;
+  font-size: 17px;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+/* 小号格子（用于 UTF-8 等密集场景） */
+.s-bit-sm {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 5px;
+  border: 1.5px solid;
+  font-family: monospace;
+  font-size: 11px;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+/* 颜色变体 */
+.s-bit-0, .s-bit-sm-0 {
+  background: #f5f5f5;
+  border-color: #d1d5db;
+  color: #9ca3af;
+}
+
+.s-bit-red, .s-bit-sm-red {
+  background: var(--s-red-bg);
+  border-color: var(--s-red-bd);
+  color: var(--s-red-tx);
+  font-weight: 700;
+}
+
+.s-bit-blue, .s-bit-sm-blue {
+  background: var(--s-blue-bg);
+  border-color: var(--s-blue-bd);
+  color: var(--s-blue-tx);
+  font-weight: 700;
+}
+
+.s-bit-purple, .s-bit-sm-purple {
+  background: var(--s-purple-bg);
+  border-color: var(--s-purple-bd);
+  color: var(--s-purple-tx2);
+  font-weight: 700;
+}
+
+.s-bit-green, .s-bit-sm-green {
+  background: var(--s-green-bg);
+  border-color: var(--s-green-bd);
+  color: var(--s-green-tx2);
+  font-weight: 700;
+}
+
+/* 虚线空格子（终止符/全零） */
+.s-bit-empty, .s-bit-sm-empty {
+  background: var(--s-gray-bg);
+  border: 1.5px dashed var(--s-gray-bd2);
+  color: var(--s-gray-bd2);
+}
+
+/* 位格子行容器 */
+.s-bit-row {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  flex-wrap: nowrap;
+}
+
+.s-bit-row-sm {
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  flex-wrap: nowrap;
+}
+
+/* 位格字段区块（用于 IEEE 754 结构图）*/
+.s-bit-field {
+  display: flex;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1.5px solid var(--s-blue-bd2);
+}
+
+.s-bit-field-s {
+  flex: 1;
+  background: var(--s-red-bg);
+  padding: 7px 4px;
+  text-align: center;
+}
+
+.s-bit-field-e {
+  background: var(--s-blue-bg);
+  border-left: 1.5px solid var(--s-blue-bd2);
+  border-right: 1.5px solid var(--s-blue-bd2);
+  padding: 7px 4px;
+  text-align: center;
+}
+
+.s-bit-field-m {
+  flex: 1;
+  background: var(--s-gray-bg2);
+  padding: 7px 4px;
+  text-align: center;
+}
+
+/* ── 内存可视化 ─────────────────────────────────────────────── */
+
+/* 内存格（小号，用于内存地址图） */
+.s-mem-cell {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 24px;
+  background: var(--s-gray-bg2);
+  border: 1.5px solid var(--s-gray-bd2);
+  border-radius: 3px;
+  font-family: monospace;
+  font-size: 10px;
+  color: var(--s-gray-tx3);
+  flex-shrink: 0;
+}
+
+.s-mem-cell-blue {
+  background: var(--s-blue-bg);
+  border-color: var(--s-blue-bd);
+  color: var(--s-blue-tx);
+  font-weight: 700;
+}
+
+/* 地址标签 */
+.s-mem-addr {
+  width: 72px;
+  font-family: monospace;
+  font-size: 12px;
+  color: #0369a1;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* 内存行容器 */
+.s-mem-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 5px;
+}
+
+/* ── 节点盒（链表/指针图） ─────────────────────────────────── */
+
+.s-node {
+  display: flex;
+  align-items: stretch;
+  border-radius: var(--s-radius);
+  overflow: hidden;
+  border: 2px solid var(--s-blue-tx);
+  flex-shrink: 0;
+}
+
+.s-node-data {
+  background: var(--s-blue-bg);
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+
+.s-node-ptr {
+  background: #eff6ff;
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+
+.s-node-sep {
+  width: 1.5px;
+  background: var(--s-blue-bd2);
+  flex-shrink: 0;
+}
+
+.s-node-label {
+  font-size: 10px;
+  color: var(--s-gray-tx);
+}
+
+.s-node-value {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--s-blue-tx);
+}
+
+.s-node-addr {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--s-blue-tx);
+  font-family: monospace;
+}
+
+/* 节点颜色变体 */
+.s-node-purple { border-color: var(--s-purple-tx) !important; }
+.s-node-purple .s-node-data { background: var(--s-purple-bg); }
+.s-node-purple .s-node-value { color: var(--s-purple-tx2); }
+.s-node-purple .s-node-ptr { background: var(--s-purple-bg2); }
+.s-node-purple .s-node-sep { background: var(--s-purple-bd); }
+.s-node-purple .s-node-addr { color: var(--s-purple-tx); }
+
+.s-node-green { border-color: var(--s-green-tx) !important; }
+.s-node-green .s-node-data { background: var(--s-green-bg); }
+.s-node-green .s-node-value { color: var(--s-green-tx2); }
+.s-node-green .s-node-ptr { background: var(--s-green-bg2); }
+.s-node-green .s-node-sep { background: var(--s-green-bd); }
+.s-node-green .s-node-addr { color: var(--s-green-tx); }
+
+/* ── 箭头连接线 ─────────────────────────────────────────────── */
+
+.s-arrow {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  min-width: 20px;
+}
+
+.s-arrow-line {
+  flex: 1;
+  height: 2px;
+  background: linear-gradient(to right, var(--s-blue-tx), #2563eb);
+}
+
+.s-arrow-head {
+  width: 0;
+  height: 0;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-left: 8px solid #2563eb;
+}
+
+/* ── 工具类 ─────────────────────────────────────────────────── */
+
+/* 等宽代码片段 */
+.s-mono {
+  font-family: monospace;
+  font-size: 0.9em;
+  background: #e0e7ef;
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+/* 辅助文字 */
+.s-muted {
+  font-size: 13px;
+  color: var(--s-gray-tx2);
+  line-height: 1.6;
+}
+
+/* 槽位标签（哈希表等） */
+.s-slot-empty {
+  flex: 1;
+  height: 28px;
+  background: var(--s-gray-bg2);
+  border: 1.5px dashed var(--s-gray-bd2);
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  color: var(--s-gray-tx3);
+}
+
+.s-slot-index {
+  width: 28px;
+  height: 28px;
+  background: #e2e8f0;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--s-gray-tx2);
+  flex-shrink: 0;
+}
+
+/* ── 行号样式 ────────────────────────────────────────────────── */
+
+.slidev-code-line-numbers .slidev-code code .line::before {
+  width: 1.8em !important;
+  margin-right: 1.2em !important;
+  padding-right: 0.6em !important;
+  color: var(--s-gray-tx3) !important;
+  border-right: 1px solid var(--s-gray-bd) !important;
+  font-size: 0.85em !important;
+  opacity: 0.8;
+}
+
+/* 终端内部不显示行号 */
+.s-terminal-body .slidev-code-line-numbers .slidev-code code .line::before {
+  display: none !important;
+}
+
+.s-terminal-body .slidev-code-line-numbers .slidev-code code .line {
+  padding-left: 0 !important;
+}
+
+/* ── 代码块全局样式 ──────────────────────────────────────────── */
+
+.slidev-layout .slidev-code-wrapper {
+  margin: 6px 0 !important;
+  border: 1.5px solid var(--s-gray-bd) !important;
+  border-radius: var(--s-radius) !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08) !important;
+  position: relative !important;
+}
+
+/* 向下滚动提示：渐变遮罩 + 箭头 */
+.slidev-layout .slidev-code-wrapper::after {
+  content: '↓';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 36px;
+  background: linear-gradient(to bottom, transparent, var(--s-gray-bg) 75%);
+  border-radius: 0 0 var(--s-radius) var(--s-radius);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 3px;
+  font-size: 11px;
+  color: var(--s-gray-tx3);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.slidev-layout .slidev-code-wrapper.has-scroll-down::after {
+  opacity: 1;
+}
+
+/* 终端内部：渐变色改为白色 */
+.s-terminal-body .slidev-code-wrapper::after {
+  background: linear-gradient(to bottom, transparent, #ffffff 75%);
+}
+
+.slidev-layout .slidev-code {
+  background: var(--s-gray-bg) !important;
+  border: none !important;
+  border-radius: var(--s-radius) !important;
+  box-shadow: none !important;
+}
+
+/* 终端内部代码块单独处理，不继承全局代码块样式 */
+.s-terminal-body .slidev-code-wrapper {
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+.s-terminal-body .slidev-code {
+  background: #ffffff !important;
+  border-radius: 0 !important;
+}
+
+/* ── 终端示例框 ─────────────────────────────────────────────── */
+
+.s-terminal {
+  border-radius: var(--s-radius-lg);
+  overflow: hidden;
+  border: 1.5px solid var(--s-gray-bd);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.10);
+  margin: 4px 0;
+}
+
+.s-terminal-bar {
+  background: var(--s-gray-bg2);
+  border-bottom: 1.5px solid var(--s-gray-bd);
+  padding: 4px 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.s-terminal-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.s-terminal-dot-red    { background: #ff5f56; }
+.s-terminal-dot-yellow { background: #ffbd2e; }
+.s-terminal-dot-green  { background: #27c93f; }
+
+.s-terminal-bar-title {
+  font-size: 12px;
+  color: var(--s-gray-tx2);
+  margin-left: 6px;
+  font-family: monospace;
+  letter-spacing: 0.04em;
+}
+
+/* 内容区：overflow hidden 确保代码块背景不超出圆角 */
+.s-terminal-body {
+  overflow: hidden;
+}
+
+/* 去掉代码块包装层的外边距 */
+.s-terminal-body .slidev-code-wrapper {
+  margin: 0 !important;
+}
+
+/* 去掉代码块自带的圆角与内边距，由外层容器统一处理 */
+.s-terminal-body .slidev-code {
+  border-radius: 0 !important;
+  padding: 12px 16px !important;
+  background: #ffffff !important;
+}
+
+.s-terminal-body pre {
+  border-radius: 0 !important;
+  margin: 0 !important;
+}
+
+/* ── 媒体卡片（图文网格） ──────────────────────────────────── */
+
+.s-media-card {
+  overflow: hidden;
+  border-radius: var(--s-radius);
+  background: var(--s-gray-bg);
+}
+
+.s-media-card img {
+  width: 100%;
+  height: 7rem;
+  object-fit: cover;
+  border-radius: var(--s-radius) var(--s-radius) 0 0;
+}
+
+.s-media-card-body {
+  padding: 8px;
+}
+
+.s-media-card-title {
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--s-heading);
+}
+
+.s-media-card-meta {
+  font-weight: 400;
+  opacity: 0.6;
+  margin-left: 4px;
+  font-size: 0.9em;
+}
+
+.s-media-card-desc {
+  font-size: 11px;
+  opacity: 0.7;
+  margin-top: 4px;
+  line-height: 1.5;
+}
+
+/* ── PDF 导出修正 ────────────────────────────────────────────── */
+/* Playwright page.pdf() 触发 @media print：
+   1. box-shadow 渲染为不透明灰块 → 用相同或更高优先级的选择器覆盖
+   2. has-scroll-down 的 ::after 渐变遮罩在 PDF 里显示为灰色方块 → 隐藏 */
+@media print {
+  /* box-shadow rgba 在 Chromium PDF 路径中渲染为不透明色块，统一去掉 */
+  .slidev-layout .slidev-code-wrapper,
+  [class*="s-callout"],
+  .s-terminal {
+    box-shadow: none !important;
+  }
+
+  /* has-scroll-down 的 ::after 渐变遮罩在 PDF 里显示为灰色方块 */
+  .slidev-layout .slidev-code-wrapper::after {
+    display: none !important;
+  }
+}
